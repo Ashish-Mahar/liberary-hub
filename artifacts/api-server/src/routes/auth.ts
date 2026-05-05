@@ -50,9 +50,10 @@ router.post("/auth/login", async (req, res) => {
   const token = jwt.sign({ userId: profile.id }, JWT_SECRET, { expiresIn: "7d" });
   res.cookie("token", token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
     maxAge: 7 * 24 * 60 * 60 * 1000,
+    path: "/",
   });
   res.json({
     id: profile.id,
@@ -65,7 +66,7 @@ router.post("/auth/login", async (req, res) => {
 });
 
 router.post("/auth/logout", (_req, res) => {
-  res.clearCookie("token");
+  res.clearCookie("token", { path: "/", sameSite: "none", secure: true });
   res.json({ message: "Logged out" });
 });
 
@@ -104,9 +105,10 @@ router.post("/auth/setup", async (req, res) => {
   const token = jwt.sign({ userId: profile.id }, JWT_SECRET, { expiresIn: "7d" });
   res.cookie("token", token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
     maxAge: 7 * 24 * 60 * 60 * 1000,
+    path: "/",
   });
   res.status(201).json({
     id: profile.id,

@@ -151,8 +151,8 @@ export default function BooksPage() {
   const { data: profile } = useGetMyProfile();
   const schoolId = profile?.schoolId ?? "";
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
-  const { data: books, isLoading } = useListBooks({ schoolId, search: search || undefined, category: category || undefined });
+  const [category, setCategory] = useState("_all");
+  const { data: books, isLoading } = useListBooks({ schoolId, search: search || undefined, category: category === "_all" ? undefined : category || undefined });
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<Book | null>(null);
   const [deleting, setDeleting] = useState<Book | null>(null);
@@ -197,7 +197,7 @@ export default function BooksPage() {
               <SelectValue placeholder="All categories" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All categories</SelectItem>
+              <SelectItem value="_all">All categories</SelectItem>
               {CATEGORIES.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
             </SelectContent>
           </Select>
