@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { useClerk } from "@clerk/react";
+import { useAuth } from "@/lib/auth";
 import { LayoutDashboard, BookOpen, BookPlus, BookCheck, Users, BarChart3, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useGetMyProfile, useGetSchool, getGetSchoolQueryKey } from "@workspace/api-client-react";
@@ -16,7 +16,7 @@ const navItems = [
 
 export default function LibrarianLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
-  const { signOut } = useClerk();
+  const { logout } = useAuth();
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
   const { data: profile } = useGetMyProfile();
   const schoolId = profile?.schoolId ?? "";
@@ -57,7 +57,7 @@ export default function LibrarianLayout({ children }: { children: React.ReactNod
             variant="ghost"
             size="sm"
             className="w-full justify-start gap-3 text-muted-foreground hover:text-foreground"
-            onClick={() => signOut({ redirectUrl: basePath || "/" })}
+            onClick={() => logout()}
             data-testid="button-signout"
           >
             <LogOut className="h-4 w-4" />

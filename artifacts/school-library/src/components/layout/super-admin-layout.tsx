@@ -1,9 +1,8 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { useClerk } from "@clerk/react";
-import { LayoutDashboard, School, Users, BarChart3, LogOut, BookOpen } from "lucide-react";
+import { useAuth } from "@/lib/auth";
+import { LayoutDashboard, School, Users, BarChart3, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 
 const navItems = [
   { href: "/super-admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -14,7 +13,7 @@ const navItems = [
 
 export default function SuperAdminLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
-  const { signOut } = useClerk();
+  const { logout } = useAuth();
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   return (
@@ -50,7 +49,7 @@ export default function SuperAdminLayout({ children }: { children: React.ReactNo
             variant="ghost"
             size="sm"
             className="w-full justify-start gap-3 text-muted-foreground hover:text-foreground"
-            onClick={() => signOut({ redirectUrl: basePath || "/" })}
+            onClick={() => logout()}
             data-testid="button-signout"
           >
             <LogOut className="h-4 w-4" />

@@ -1,8 +1,10 @@
-import { getAuth } from "@clerk/express";
+import jwt from "jsonwebtoken";
 import type { Request, Response, NextFunction } from "express";
 import { db } from "@workspace/db";
 import { profilesTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
+
+export const JWT_SECRET = process.env.JWT_SECRET || "school-library-dev-secret-change-in-production";
 
 export interface AuthRequest extends Request {
   userId?: string;
@@ -10,20 +12,22 @@ export interface AuthRequest extends Request {
 }
 
 export const requireAuth = async (req: AuthRequest, res: Response, next: NextFunction) => {
-  const auth = getAuth(req);
-  const userId = auth?.userId;
-  if (!userId) {
+  const token = req.cookies?.token;
+  if (!token) {
     res.status(401).json({ error: "Unauthorized" });
     return;
   }
-  req.userId = userId;
-
-  const profiles = await db.select().from(profilesTable).where(eq(profilesTable.clerkUserId, userId)).limit(1);
-  if (profiles.length > 0) {
-    req.profile = profiles[0];
+  try {
+    const payload = jwt.verify(token, JWT_SECRET) as { userId: string };
+    req.userId = payload.userId;
+    const profiles = await db.select().from(profilesTable).where(eq(profilesTable.id, payload.userId)).limit(1);
+    if (profiles.length > 0) {
+      req.profile = profiles[0];
+    }
+    next();
+  } catch {
+    res.status(401).json({ error: "Unauthorized" });
   }
-
-  next();
 };
 
 export const requireSuperAdmin = async (req: AuthRequest, res: Response, next: NextFunction) => {

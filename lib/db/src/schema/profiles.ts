@@ -7,12 +7,12 @@ export const roleEnum = pgEnum("user_role", ["super_admin", "librarian_head"]);
 
 export const profilesTable = pgTable("profiles", {
   id: uuid("id").primaryKey().defaultRandom(),
-  clerkUserId: text("clerk_user_id").notNull().unique(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
   role: roleEnum("role").notNull(),
   schoolId: uuid("school_id").references(() => schoolsTable.id, { onDelete: "set null" }),
   fullName: text("full_name").notNull(),
   phone: text("phone").notNull().default(""),
-  email: text("email").notNull(),
 });
 
 export const insertProfileSchema = createInsertSchema(profilesTable).omit({ id: true });
