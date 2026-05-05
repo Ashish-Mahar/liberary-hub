@@ -20,7 +20,7 @@ router.get("/dashboard/super-admin", requireSuperAdmin, async (req: AuthRequest,
     totalStudents: totalStudents.count,
     activeIssues: activeIssues.count,
     overdueBooks: overdueBooks.count,
-    totalFinesCollected: parseFloat(finesResult[0].total ?? "0"),
+    totalFinesCollected: parseFloat(finesResult[0]?.total ?? "0"),
     totalLibrarians: totalLibrarians.count,
   });
 });
@@ -52,7 +52,7 @@ router.get("/dashboard/librarian", requireLibrarian, async (req: AuthRequest, re
   res.json({
     schoolName: school?.name ?? "Unknown",
     totalBooks: totalBooks.count,
-    availableBooks: parseInt(totalAvailable[0].total ?? "0"),
+    availableBooks: parseInt(totalAvailable[0]?.total ?? "0"),
     issuedToday: issuedToday.count,
     overdueCount: overdueCount.count,
     finesCollected: parseFloat(finesResult[0].total ?? "0"),

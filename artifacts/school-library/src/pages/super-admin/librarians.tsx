@@ -136,7 +136,7 @@ function CreateUserDialog({ onClose }: { onClose: () => void }) {
 
   const form = useForm<CreateForm>({
     resolver: zodResolver(createSchema),
-    defaultValues: { email: "", password: "", role: "librarian_head", fullName: "", phone: "", schoolId: "" },
+    defaultValues: { email: "", password: "", role: "librarian_head", fullName: "", phone: "" },
   });
 
   const selectedRole = form.watch("role");
